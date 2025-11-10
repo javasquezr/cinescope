@@ -1,0 +1,82 @@
+<div class="movie-detail-container" *ngIf="movie && !isLoading">
+  <button mat-icon-button (click)="goBack()" class="back-button">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+
+  <div class="movie-header" [style.background-image]="'url(' + getImageUrl(movie.backdrop_path) + ')'">
+    <div class="movie-header-overlay">
+      <div class="movie-header-content">
+        <div class="movie-poster">
+          <img [src]="getImageUrl(movie.poster_path)" [alt]="movie.title">
+        </div>
+        <div class="movie-info">
+          <h1>{{ movie.title }}</h1>
+          <div class="movie-meta">
+            <span class="release-date">{{ formatDate(movie.release_date) }}</span>
+            <span class="runtime">{{ formatRuntime(movie.runtime) }}</span>
+            <span class="rating">
+              <mat-icon>star</mat-icon>
+              {{ movie.vote_average.toFixed(1) }}
+            </span>
+          </div>
+          <div class="movie-genres">
+            <mat-chip *ngFor="let genre of movie.genres">{{ genre.name }}</mat-chip>
+          </div>
+          <p class="movie-overview">{{ movie.overview }}</p>
+          <div class="movie-actions">
+            <button
+              mat-raised-button
+              color="primary"
+              (click)="toggleFavorite()">
+              <mat-icon>{{ isFavorite() ? 'favorite' : 'favorite_border' }}</mat-icon>
+              {{ isFavorite() ? 'En Favoritos' : 'Agregar a Favoritos' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="movie-details">
+    <mat-card class="detail-card">
+      <mat-card-header>
+        <mat-card-title>Información Adicional</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <strong>Presupuesto:</strong>
+            <span>{{ formatCurrency(movie.budget) }}</span>
+          </div>
+          <div class="detail-item">
+            <strong>Ingresos:</strong>
+            <span>{{ formatCurrency(movie.revenue) }}</span>
+          </div>
+          <div class="detail-item">
+            <strong>Calificación:</strong>
+            <span>{{ movie.vote_average.toFixed(1) }} / 10</span>
+          </div>
+          <div class="detail-item">
+            <strong>Votos:</strong>
+            <span>{{ movie.vote_count.toLocaleString() }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+<div *ngIf="isLoading" class="loading-container">
+  <mat-spinner></mat-spinner>
+  <p>Cargando información de la película...</p>
+</div>
+
+<div *ngIf="errorMessage" class="error-container">
+  <mat-card class="error-card">
+    <mat-card-content>
+      <mat-icon color="warn">error</mat-icon>
+      <span>{{ errorMessage }}</span>
+    </mat-card-content>
+  </mat-card>
+</div>
+

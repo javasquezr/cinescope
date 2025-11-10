@@ -1,0 +1,27 @@
+.movie-search-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+
+  .search-field {
+    flex: 1;
+    background: #2d2d2d;
+    border-radius: 8px;
+  }
+
+  .spinner {
+    margin-left: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .movie-search-container {
+    flex-direction: column;
+
+    .search-field {
+      width: 100%;
+    }
+  }
+}
+

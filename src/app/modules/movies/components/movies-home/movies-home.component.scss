@@ -1,0 +1,38 @@
+.movies-home-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  .page-title {
+    font-size: 3rem;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+    text-align: center;
+  }
+
+  .page-subtitle {
+    font-size: 1.2rem;
+    color: #999;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .section-tabs {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .movies-home-container {
+    padding: 1rem;
+
+    .page-title {
+      font-size: 2rem;
+    }
+  }
+}
+

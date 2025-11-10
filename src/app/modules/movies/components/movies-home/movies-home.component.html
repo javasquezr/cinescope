@@ -1,0 +1,37 @@
+<div class="movies-home-container">
+  <h1 class="page-title">CineScope</h1>
+  <p class="page-subtitle">Explora las mejores películas</p>
+
+  <!-- Buscador -->
+  <app-movie-search
+    (searchResults)="onSearchResults($event)"
+    (searchLoading)="isLoading = $event">
+  </app-movie-search>
+
+  <!-- Tabs de secciones -->
+  <div class="section-tabs" *ngIf="!searchMode">
+    <button
+      mat-raised-button
+      [color]="currentSection === 'popular' ? 'primary' : 'basic'"
+      (click)="loadPopularMovies()">
+      Populares
+    </button>
+    <button
+      mat-raised-button
+      [color]="currentSection === 'top-rated' ? 'primary' : 'basic'"
+      (click)="loadTopRatedMovies()">
+      Más Valoradas
+    </button>
+  </div>
+
+  <!-- Lista de películas -->
+  <app-movie-list
+    [movies]="getCurrentMovies()"
+    [currentPage]="currentPage"
+    [totalPages]="totalPages"
+    [isLoading]="isLoading"
+    (movieClick)="onMovieClick($event)"
+    (pageChange)="onPageChange($event)">
+  </app-movie-list>
+</div>
+

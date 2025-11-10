@@ -1,0 +1,25 @@
+<mat-card class="movie-card fade-in" (click)="onMovieClick()">
+  <div class="movie-poster">
+    <img [src]="getPosterUrl()" [alt]="movie.title" class="poster-image">
+    <div class="movie-overlay">
+      <button
+        mat-icon-button
+        class="favorite-button"
+        [class.favorite]="isFavorite()"
+        (click)="onFavoriteToggle($event)"
+        matTooltip="{{ isFavorite() ? 'Quitar de favoritos' : 'Agregar a favoritos' }}">
+        <mat-icon>{{ isFavorite() ? 'favorite' : 'favorite_border' }}</mat-icon>
+      </button>
+      <div class="movie-rating">
+        <mat-icon>star</mat-icon>
+        <span>{{ movie.vote_average.toFixed(1) }}</span>
+      </div>
+    </div>
+  </div>
+  <mat-card-content>
+    <h3 class="movie-title">{{ movie.title }}</h3>
+    <p class="movie-year">{{ getReleaseYear() }}</p>
+    <p class="movie-overview">{{ movie.overview | slice:0:100 }}...</p>
+  </mat-card-content>
+</mat-card>
+

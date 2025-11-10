@@ -1,0 +1,30 @@
+<div class="movie-list-container">
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>Cargando películas...</p>
+  </div>
+
+  <div *ngIf="!isLoading && movies.length === 0" class="empty-state">
+    <mat-icon>movie</mat-icon>
+    <p>No se encontraron películas</p>
+  </div>
+
+  <div *ngIf="!isLoading && movies.length > 0" class="movies-grid">
+    <app-movie-card
+      *ngFor="let movie of movies"
+      [movie]="movie"
+      (movieClick)="onMovieClick($event)"
+      (favoriteToggle)="onFavoriteToggle($event)">
+    </app-movie-card>
+  </div>
+
+  <mat-paginator
+    *ngIf="!isLoading && movies.length > 0"
+    [length]="totalPages * 20"
+    [pageSize]="20"
+    [pageIndex]="currentPage - 1"
+    (page)="onPageChange($event.pageIndex + 1)"
+    [pageSizeOptions]="[20]">
+  </mat-paginator>
+</div>
+

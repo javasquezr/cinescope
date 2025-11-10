@@ -1,0 +1,18 @@
+<mat-toolbar color="primary">
+  <mat-icon>movie</mat-icon>
+  <span>CineScope</span>
+  <span class="spacer"></span>
+  <button mat-button routerLink="/" routerLinkActive="active">
+    <mat-icon>home</mat-icon>
+    Inicio
+  </button>
+  <button mat-button routerLink="/favorites" routerLinkActive="active">
+    <mat-icon>favorite</mat-icon>
+    Favoritos
+  </button>
+</mat-toolbar>
+
+<div class="app-content">
+  <router-outlet></router-outlet>
+</div>
+
